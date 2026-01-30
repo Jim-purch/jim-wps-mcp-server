@@ -108,7 +108,7 @@ const getClient = (name?: string): WpsClient => {
 // 创建 MCP 服务器
 const server = new McpServer({
     name: 'wps-mcp-server',
-    version: '1.0.0'
+    version: '1.2.0'
 })
 
 // 注册工具

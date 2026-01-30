@@ -108,7 +108,7 @@ const getClient = (name?: string): WpsClient => {
 function createMcpServer(): McpServer {
     const server = new McpServer({
         name: 'wps-mcp-server',
-        version: '1.0.0'
+        version: '1.2.0'
     })
 
     // 注册工具
@@ -205,7 +205,7 @@ app.get('/health', (_req: Request, res: Response) => {
     res.json({
         status: 'ok',
         server: 'wps-mcp-server',
-        version: '1.0.0',
+        version: '1.2.0',
         activeSessions: sseTransports.size,
         transport: 'SSE',
         configs: Array.from(clients.keys())
@@ -216,7 +216,7 @@ app.get('/health', (_req: Request, res: Response) => {
 app.get('/', (_req: Request, res: Response) => {
     res.json({
         name: 'wps-mcp-server',
-        version: '1.0.0',
+        version: '1.2.0',
         endpoints: {
             sse: '/sse',
             messages: '/messages',
