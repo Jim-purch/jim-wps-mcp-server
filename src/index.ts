@@ -17,11 +17,15 @@ import {
     SearchSchema,
     BatchSearchSchema,
     GetImageUrlsSchema,
+    GetRangeDataSchema,
+    GetTableDetailsSchema,
     ListConfigsSchema,
     handleGetTableList,
     handleSearch,
     handleBatchSearch,
     handleGetImageUrls,
+    handleGetRangeData,
+    handleGetTableDetails,
     handleListConfigs
 } from './tools.js'
 
@@ -139,6 +143,20 @@ server.tool(
 server.tool(
     TOOLS[4].name,
     TOOLS[4].description,
+    GetRangeDataSchema.shape,
+    async (args) => handleGetRangeData(getClient, args)
+)
+
+server.tool(
+    TOOLS[5].name,
+    TOOLS[5].description,
+    GetTableDetailsSchema.shape,
+    async (args) => handleGetTableDetails(getClient, args)
+)
+
+server.tool(
+    TOOLS[6].name,
+    TOOLS[6].description,
     ListConfigsSchema.shape,
     async () => handleListConfigs(Array.from(configMeta.values()))
 )

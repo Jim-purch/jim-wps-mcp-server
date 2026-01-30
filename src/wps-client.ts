@@ -29,7 +29,7 @@ export interface WpsGetAllResult {
 export interface WpsSearchCriteria {
     columnName: string
     searchValue: string
-    op: 'Contains' | 'Equals'
+    op: 'Contains' | 'Equals' | 'NotEqu' | 'Greater' | 'GreaterEqu' | 'Less' | 'LessEqu' | 'BeginWith' | 'EndWith' | 'Empty' | 'NotEmpty'
 }
 
 export interface WpsSearchResult {
@@ -271,12 +271,14 @@ export class WpsClient {
      */
     async searchBatch(
         sheetName: string,
-        batchCriteria: Array<{ id: string; criteria: WpsSearchCriteria[] }>
+        batchCriteria: Array<{ id: string; criteria: WpsSearchCriteria[]; returnColumns?: string[] }>,
+        globalReturnColumns?: string[]
     ): Promise<ParsedWpsResult<WpsBatchSearchResult>> {
         return this.callWps<WpsBatchSearchResult>({
             action: 'searchBatch',
             sheetName,
-            batchCriteria
+            batchCriteria,
+            returnColumns: globalReturnColumns
         })
     }
 
@@ -291,6 +293,36 @@ export class WpsClient {
             action: 'getImageUrl',
             sheetName,
             cells
+        })
+    }
+
+    /**
+     * 获取区域数据 (Excel)
+     */
+    async getRangeData(
+        sheetName: string,
+        range?: string,
+        hasHeader?: boolean
+    ): Promise<ParsedWpsResult<any>> {
+        return this.callWps<any>({
+            action: 'getData',
+            sheetName,
+            range,
+            hasHeader
+        })
+    }
+
+    /**
+     * 获取表详情 (Dbsheet)
+     */
+    async getTableDetails(
+        sheetName: string,
+        sampleSize?: number
+    ): Promise<ParsedWpsResult<any>> {
+        return this.callWps<any>({
+            action: 'details',
+            sheetName,
+            sampleSize
         })
     }
 }
