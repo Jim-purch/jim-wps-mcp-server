@@ -6,11 +6,15 @@
 
 | 工具名称 | 描述 |
 |---------|------|
-| `list_configs` | 获取所有可用的 WPS 配置名称和描述 |
-| `get_table_list` | 获取所有表/工作表信息 |
-| `search` | 多条件 AND 搜索 |
-| `batch_search` | 批量搜索 |
-| `get_image_urls` | 获取图片 URL |
+| `list_configs` | 获取所有可用的 WPS 配置名称和描述（用于 `tokenName` 参数） |
+| `get_table_list` | 获取 WPS 文档中的所有表/工作表信息（表名与列信息） |
+| `search` | 在指定表中进行多条件 AND 搜索，返回匹配的记录 |
+| `batch_search` | 在指定表中进行批量搜索，每个查询支持独立条件与返回列 |
+| `get_image_urls` | 获取指定单元格中图片的临时 URL |
+| `get_range_data` | 获取工作表指定区域的数据（适用于 Excel / 表格模式） |
+| `get_table_details` | 获取数据表的详细信息与示例数据（适用于多维表格模式） |
+
+> 说明：当前 MCP Server 仅暴露只读/查询类工具；仓库中的 `airscript/airscript_sheet_edit_template.js` 为后续扩展写入/编辑类工具预留的 AirScript 模板。
 
 ## 快速使用 (npx)
 
@@ -217,6 +221,23 @@ npm install jim-wps-mcp-server
 {
   "sheetName": "零件表",
   "cells": ["D5", "D6", "D7"]
+}
+```
+
+### get_range_data
+```json
+{
+  "sheetName": "零件表",
+  "range": "A1:E100",
+  "hasHeader": true
+}
+```
+
+### get_table_details
+```json
+{
+  "sheetName": "零件表",
+  "sampleSize": 5
 }
 ```
 
